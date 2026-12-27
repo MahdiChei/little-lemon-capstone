@@ -1,4 +1,53 @@
-import Header from "./components/Header.jsx";import BookingForm from "./components/BookingForm.jsx";
-export default function App(){return <><Header/><main id="home"><section className="hero"><div><p className="eyebrow">Fresh ingredients · Warm hospitality</p><h1>Little moments.<br/><em>Big flavours.</em></h1><p className="lead">A neighbourhood table inspired by the sun-soaked flavours of the Mediterranean. Come hungry, leave happy.</p><a className="button" href="#reserve">Find your table →</a><p className="details">⌖ Chicago, Illinois　　◷ Tue–Sun · 5pm–10pm</p></div><div className="hero-image" role="img" aria-label="Mediterranean-inspired food served at a restaurant"><span>Made with love.<br/><b>Shared with joy.</b></span></div></section>
-<section className="highlights" id="menu"><article><small>01</small><h3>Seasonal plates</h3><p>Thoughtful ingredients, vibrant flavours, and a menu that follows the seasons.</p></article><article><small>02</small><h3>Made to share</h3><p>Gather around the table for generous plates and good conversation.</p></article><article><small>03</small><h3>Always welcoming</h3><p>Whether it’s a date night or a family dinner, there’s a seat for you.</p></article></section>
-<BookingForm/><section className="about" id="about"><div><p className="eyebrow">A little about us</p><h2>Good food brings us together.</h2></div><p>Little Lemon is a friendly neighbourhood restaurant serving Mediterranean-inspired food with a modern twist. We believe the best memories are made around a table.</p></section></main><footer><b>LITTLE LEMON</b><p>Chicago, Illinois · (312) 555-0148</p><small>© {new Date().getFullYear()} Little Lemon. Capstone demonstration project.</small></footer></>}
+import { useState, useMemo } from "react";
+import Header from "./components/Header";
+import BookingForm from "./components/BookingForm";
+import Footer from "./components/Footer";
+import { getAvailableTimes } from "./components/availableTimes";
+import "./styles.css";
+
+function App() {
+  // Parent owns the selected date AND the derived available times
+  const [date, setDate] = useState("");
+  const availableTimes = useMemo(() => getAvailableTimes(date), [date]);
+
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="hero">
+          <h1>Little Lemon</h1>
+          <p>Chicago</p>
+          <p>
+            A family-owned Mediterranean restaurant focused on traditional recipes
+            served with a modern twist.
+          </p>
+        </section>
+
+        <section className="highlights">
+          <h2>This week&apos;s specials</h2>
+          <p>Hand-crafted dishes made fresh every day.</p>
+        </section>
+
+        <section id="booking" className="booking">
+          <h2>Reserve a table</h2>
+          <BookingForm
+            date={date}
+            onDateChange={setDate}
+            availableTimes={availableTimes}
+          />
+        </section>
+
+        <section className="about">
+          <h2>Little Lemon</h2>
+          <p>
+            Little Lemon is a Mediterranean restaurant in Chicago owned by two
+            brothers, Adrian and Mario.
+          </p>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;
