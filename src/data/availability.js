@@ -1,0 +1,3 @@
+const TIMES=["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00"];
+export function getAvailableTimes(date){if(!date)return TIMES;const day=new Date(date+"T12:00:00").getDay();if(day===2)return TIMES.filter(t=>!["17:30","20:30"].includes(t));if(day===5||day===6)return TIMES.filter(t=>t!=="18:00");return TIMES;}
+export function getTodayString(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
